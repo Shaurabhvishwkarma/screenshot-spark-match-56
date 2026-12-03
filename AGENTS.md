@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Build in the phases listed in roadmap.md; each module is its own route under `src/routes/_authenticated/`. Why: the brief asks for modular phases.
+- AI model calls go only through `@lovable.dev/ai-gateway` in server code (`src/routes/api/*`, `*.server.ts`); the browser never holds a key. Why: brief forbids exposing keys.
+- Chat streams from `src/routes/api/chat.ts`, which verifies the bearer token itself and reads/writes as the user (RLS). History is loaded from the database, never trusted from the client. Why: a server route has no auth middleware.
+- Prompt and memory-tag logic lives in `src/lib/aura-prompt.ts` (pure, tested in `src/test/aura-prompt.test.ts`). Memories are used only when `status = 'approved'` and `profiles.memory_enabled`. Why: memory must be user-approved.
+- The app is dark-only; tokens live in `:root` of `src/styles.css` (no `.dark` block). Why: single visual direction.
+- Chat UI is composed from `src/components/ai-elements/*`; do not hand-build replacements.
