@@ -133,7 +133,12 @@ function RootComponent() {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      // An open chat keeps its own messages; refetching them would restart a reply in progress.
+      if (event !== "SIGNED_OUT") {
+        void queryClient.invalidateQueries({
+          predicate: (query) => query.queryKey[0] !== "thread-messages",
+        });
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

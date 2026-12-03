@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useChat } from "@ai-sdk/react";
@@ -31,7 +31,7 @@ function ThreadPage() {
   const { threadId } = Route.useParams();
   const thread = useQuery(threadMessagesQuery(threadId));
 
-  if (thread.isPending) {
+  if (thread.isPending || thread.isFetching) {
     return (
       <div className="flex h-full items-center justify-center">
         <Shimmer>Opening your chat…</Shimmer>
@@ -91,14 +91,14 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
     },
   });
 
-  const sentFirst = useRef(false);
+  // Sends the message typed on the "new chat" screen. Deferred by a tick so that a
+  // development double-mount (whose cleanup stops the chat) cannot cancel it.
   useEffect(() => {
-    if (sentFirst.current) return;
-    const first = takeFirstMessage(threadId);
-    if (first) {
-      sentFirst.current = true;
-      void sendMessage({ text: first });
-    }
+    const timer = window.setTimeout(() => {
+      const first = takeFirstMessage(threadId);
+      if (first) void sendMessage({ text: first });
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [threadId, sendMessage]);
 
   const busy = status === "submitted" || status === "streaming";

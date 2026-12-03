@@ -55,8 +55,11 @@ export const memoriesQuery = queryOptions({
 export const threadMessagesQuery = (threadId: string) =>
   queryOptions({
     queryKey: ["thread-messages", threadId],
-    staleTime: Infinity,
-    gcTime: 0,
+    // Always reload a chat when it is opened, but never while it is on screen:
+    // the chat window reads these messages only once, when it mounts.
+    staleTime: 0,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
     queryFn: async () => {
       const [thread, messages] = await Promise.all([
         supabase.from("chat_threads").select("id").eq("id", threadId).maybeSingle(),
@@ -79,12 +82,13 @@ export async function createThread(): Promise<string> {
 }
 
 // First message typed on the "new chat" screen, handed to the chat page it opens.
-const firstMessages = new Map<string, string>();
+// Kept in this tab's session storage so a reload in between does not lose it.
+const firstKey = (threadId: string) => `aura:first:${threadId}`;
 export function setFirstMessage(threadId: string, text: string) {
-  firstMessages.set(threadId, text);
+  window.sessionStorage.setItem(firstKey(threadId), text);
 }
 export function takeFirstMessage(threadId: string): string | undefined {
-  const text = firstMessages.get(threadId);
-  firstMessages.delete(threadId);
-  return text;
+  const text = window.sessionStorage.getItem(firstKey(threadId));
+  window.sessionStorage.removeItem(firstKey(threadId));
+  return text ?? undefined;
 }

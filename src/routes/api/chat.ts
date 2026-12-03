@@ -135,6 +135,7 @@ export const Route = createFileRoute("/api/chat")({
             if (!completed) throw new Error("The reply was cut off.");
 
             const { text: reply, memory } = extractMemory(full);
+            if (!reply) throw new Error("No reply came back. Please send your message again.");
             if (reply.length > shown) {
               writer.write({ type: "text-delta", id: partId, delta: reply.slice(shown) });
             }

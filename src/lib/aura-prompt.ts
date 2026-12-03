@@ -47,7 +47,7 @@ export function buildInstructions(profile: AuraProfile, memories: string[]): str
       );
     }
     lines.push(
-      `Memory: when the user shares a lasting personal fact or preference worth remembering in future chats (name, goals, job, likes), and it is not already in the list above, end your reply with one line exactly like ${REMEMBER_OPEN}short fact in third person${REMEMBER_CLOSE}. At most one per reply. Never mention this tag, and never add it for passing details or sensitive data such as passwords.`,
+      `Memory: always write your full normal reply first. Then, only when the user shares a lasting personal fact or preference worth remembering in future chats (name, goals, job, likes), and it is not already in the list above, add one extra final line after your reply exactly like ${REMEMBER_OPEN}short fact in third person${REMEMBER_CLOSE}. At most one per reply. The tag never replaces the reply itself. Never mention this tag, and never add it for passing details or sensitive data such as passwords.`,
     );
   } else {
     lines.push("Memory is turned off: you do not remember anything between chats.");
