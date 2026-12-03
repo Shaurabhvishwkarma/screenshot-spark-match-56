@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildInstructions, extractMemory, visibleText, type AuraProfile } from "@/lib/aura-prompt";
+import {
+  buildInstructions,
+  buildVoiceInstructions,
+  extractMemory,
+  visibleText,
+  voiceFor,
+  type AuraProfile,
+} from "@/lib/aura-prompt";
 
 const profile: AuraProfile = {
   display_name: "Shaurabh",
@@ -38,5 +45,24 @@ describe("user-approved memory", () => {
       memory: "Likes chai",
     });
     expect(extractMemory("Plain reply")).toEqual({ text: "Plain reply", memory: null });
+  });
+});
+
+describe("voice and video calls", () => {
+  it("offers a female and a male voice", () => {
+    expect(voiceFor("female")).not.toBe(voiceFor("male"));
+  });
+
+  it("uses approved memories on a call only while memory is on", () => {
+    expect(buildVoiceInstructions(profile, ["Likes chai"])).toContain("Likes chai");
+    expect(buildVoiceInstructions({ ...profile, memory_enabled: false }, ["Likes chai"])).not.toContain(
+      "Likes chai",
+    );
+  });
+
+  it("speaks as the custom assistant in the chosen language", () => {
+    const text = buildVoiceInstructions(profile, []);
+    expect(text).toContain("You are Mira");
+    expect(text).toContain("Hinglish");
   });
 });

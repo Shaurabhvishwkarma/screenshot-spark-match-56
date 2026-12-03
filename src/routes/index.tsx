@@ -72,7 +72,7 @@ function Index() {
           ))}
         </section>
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Voice calls, video calls, English practice, reminders and study tools are on the way.
+          Voice and video calls are live. English practice, reminders and study tools are on the way.
         </p>
       </main>
     </div>

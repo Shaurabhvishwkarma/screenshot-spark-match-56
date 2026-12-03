@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, LogOut, MessageCircle, SlidersHorizontal } from "lucide-react";
+import { LayoutDashboard, LogOut, MessageCircle, Phone, SlidersHorizontal, Video } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AuraMark } from "@/components/aura/aura-mark";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/_authenticated")({
 const NAV = [
   { to: "/dashboard", label: "Home", icon: LayoutDashboard },
   { to: "/chat", label: "Chat", icon: MessageCircle },
+  { to: "/voice", label: "Voice", icon: Phone },
+  { to: "/video", label: "Video", icon: Video },
   { to: "/settings", label: "Personalize", icon: SlidersHorizontal },
 ] as const;
 
@@ -73,12 +75,12 @@ function AppShell() {
         <Outlet />
       </main>
 
-      <nav className="grid shrink-0 grid-cols-3 border-t border-border bg-sidebar md:hidden">
+      <nav className="grid shrink-0 grid-cols-5 border-t border-border bg-sidebar md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            className="flex flex-col items-center gap-1 py-2.5 text-xs text-muted-foreground"
+            className="flex min-w-0 flex-col items-center gap-1 px-1 py-2.5 text-[11px] text-muted-foreground"
             activeProps={{ className: "text-primary" }}
           >
             <Icon className="size-5" />

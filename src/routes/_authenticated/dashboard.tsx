@@ -25,15 +25,15 @@ type Module = {
   title: string;
   text: string;
   icon: LucideIcon;
-  to?: "/chat" | "/settings";
+  to?: "/chat" | "/settings" | "/voice" | "/video";
   needs?: string;
 };
 
 const MODULES: Module[] = [
   { title: "AI Chat", text: "Talk in Hindi, Hinglish or English, with saved history.", icon: MessageCircle, to: "/chat" },
   { title: "Personalize", text: "Name your assistant, set its style and manage its memory.", icon: SlidersHorizontal, to: "/settings" },
-  { title: "Voice call", text: "Speak with your assistant in real time.", icon: Phone, needs: "Needs a live voice service" },
-  { title: "Video call", text: "Face-to-face calls with an animated avatar.", icon: Video, needs: "Needs a live voice service and your camera" },
+  { title: "Voice call", text: "Speak with your assistant in real time.", icon: Phone, to: "/voice", needs: "Uses live AI voice, counted per second" },
+  { title: "Video call", text: "Face-to-face calls with an animated avatar.", icon: Video, to: "/video", needs: "Uses live AI voice; your camera is optional" },
   { title: "English practice", text: "Conversation, interviews, grammar and pronunciation.", icon: Languages, needs: "Pronunciation needs speech recognition" },
   { title: "Smart assistant", text: "Reminders, tasks and your daily schedule.", icon: CalendarClock, needs: "Calendar sync needs a calendar account" },
   { title: "Study assistant", text: "Explanations, notes, PDFs and coding help.", icon: GraduationCap, needs: "PDF reading needs file storage" },

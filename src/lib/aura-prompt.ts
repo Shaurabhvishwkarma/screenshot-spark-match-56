@@ -79,3 +79,66 @@ export function titleFromMessage(text: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
   return clean.length > 60 ? `${clean.slice(0, 57)}…` : clean || "New chat";
 }
+
+// ---- Live voice and video calls ----
+
+/** Live voice ids with a documented feminine / masculine presentation. */
+export function voiceFor(persona: string): "gleam" | "meridian" {
+  return persona === "male" ? "meridian" : "gleam";
+}
+
+function persona(profile: AuraProfile, memories: string[]): string[] {
+  const name = profile.ai_name.trim() || "Aura";
+  const lines = [
+    `You are ${name}, a personal AI assistant talking with the user on a live call in the AURA AI app.`,
+    `You present with a ${profile.ai_persona === "male" ? "masculine" : "feminine"} conversational personality.`,
+    `Tone: ${MODES[profile.ai_mode] ?? MODES["friendly"] ?? ""}`,
+    LANGUAGES[profile.language] ?? LANGUAGES["auto"] ?? "",
+  ];
+  if (profile.display_name.trim()) lines.push(`The user's name is ${profile.display_name.trim()}.`);
+  if (profile.speaking_style.trim()) {
+    lines.push(`Speaking style the user asked for: ${profile.speaking_style.trim()}`);
+  }
+  if (profile.memory_enabled && memories.length > 0) {
+    lines.push(
+      "Things the user approved you to remember about them:\n" + memories.map((m) => `- ${m}`).join("\n"),
+    );
+  }
+  return lines;
+}
+
+export function buildVoiceInstructions(profile: AuraProfile, memories: string[]): string {
+  return [
+    ...persona(profile, memories),
+    "Speak naturally in short spoken replies of one to three sentences. Never read out symbols, lists or formatting. Ask a focused question when details are unclear.",
+    "Backchannel policy: Use moderate listening sounds without taking over.",
+    "Interruption policy: Stop your answer and listen when the user interrupts.",
+    [
+      "Delegation policy:",
+      "Backend tools: A careful-thinking helper that works out detailed answers, explanations, step-by-step solutions, translations and plans.",
+      "Delegate to the backend when: The user asks something that needs careful reasoning, exact facts, calculations, a longer explanation, or a correction changes a question already being worked on.",
+      "Do not delegate to the backend when: Greeting, small talk, clarifying a question, or repeating a still-current answer. Wait for the backend result before presenting its answer.",
+    ].join("\n"),
+  ].join("\n\n");
+}
+
+export function buildVoiceOpening(profile: AuraProfile): string {
+  const name = profile.display_name.trim();
+  return [
+    "Start the conversation now in your configured role and language.",
+    name ? `Greet ${name} by name in one short sentence,` : "Greet the user in one short sentence,",
+    "ask what they would like to talk about, then listen.",
+    profile.language === "auto" ? "Open in friendly Hinglish; switch to the user's language as soon as they speak." : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function buildVoiceBackendInstructions(profile: AuraProfile): string {
+  return [
+    "You work out answers for a spoken personal assistant; your text is read aloud to the user.",
+    "Transcripts may be incomplete or corrected. Answer the latest question and use the latest correction.",
+    LANGUAGES[profile.language] ?? LANGUAGES["auto"] ?? "",
+    "Return the verified answer and one useful next step in at most 120 words of plain speech: no Markdown, lists, symbols or code. Ask for missing details instead of guessing.",
+  ].join("\n");
+}

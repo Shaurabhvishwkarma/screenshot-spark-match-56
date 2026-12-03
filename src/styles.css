@@ -148,3 +148,21 @@
     radial-gradient(50rem 28rem at 95% 0%, color-mix(in oklab, var(--aura-teal) 18%, transparent), transparent 70%);
   background-repeat: no-repeat;
 }
+
+@keyframes aura-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@utility aura-blink {
+  animation: aura-blink 5s infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

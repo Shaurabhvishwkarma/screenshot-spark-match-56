@@ -36,3 +36,6 @@ use the editor.
 - Prompt and memory-tag logic lives in `src/lib/aura-prompt.ts` (pure, tested in `src/test/aura-prompt.test.ts`). Memories are used only when `status = 'approved'` and `profiles.memory_enabled`. Why: memory must be user-approved.
 - The app is dark-only; tokens live in `:root` of `src/styles.css` (no `.dark` block). Why: single visual direction.
 - Chat UI is composed from `src/components/ai-elements/*`; do not hand-build replacements.
+- Voice and video calls share one live session: `src/lib/live-relay.server.ts` (server relay, `/api/live`, dispatched in `src/server.ts` and by `live-vite-plugin.ts` in dev), `src/hooks/use-live-voice.ts` (transport, do not rebuild) and `src/hooks/use-aura-call.ts` (captions, usage). Why: one paid session lifecycle to keep correct.
+- A call is authorised by the Supabase access token sent in the first `app.start` socket message and verified in the relay before `connectLive`. Why: browser WebSockets cannot send headers; never put the token in the URL.
+- Live sessions take audio only: the user's camera is a local preview and is never sent anywhere; say so in the UI. Why: no static/fake features.
