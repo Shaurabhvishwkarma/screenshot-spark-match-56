@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutDashboard, LogOut, MessageCircle, Phone, SlidersHorizontal, Video } from "lucide-react";
+import { Languages, LayoutDashboard, LogOut, MessageCircle, Phone, SlidersHorizontal, Video } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AuraMark } from "@/components/aura/aura-mark";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ const NAV = [
   { to: "/chat", label: "Chat", icon: MessageCircle },
   { to: "/voice", label: "Voice", icon: Phone },
   { to: "/video", label: "Video", icon: Video },
+  { to: "/english", label: "English", icon: Languages },
   { to: "/settings", label: "Personalize", icon: SlidersHorizontal },
 ] as const;
 
@@ -75,7 +76,7 @@ function AppShell() {
         <Outlet />
       </main>
 
-      <nav className="grid shrink-0 grid-cols-5 border-t border-border bg-sidebar md:hidden">
+      <nav className="grid shrink-0 grid-cols-6 border-t border-border bg-sidebar md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
@@ -84,7 +85,7 @@ function AppShell() {
             activeProps={{ className: "text-primary" }}
           >
             <Icon className="size-5" />
-            {label}
+            <span className="w-full truncate text-center">{label}</span>
           </Link>
         ))}
       </nav>

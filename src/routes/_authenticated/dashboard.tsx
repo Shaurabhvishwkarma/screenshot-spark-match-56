@@ -25,7 +25,7 @@ type Module = {
   title: string;
   text: string;
   icon: LucideIcon;
-  to?: "/chat" | "/settings" | "/voice" | "/video";
+  to?: "/chat" | "/settings" | "/voice" | "/video" | "/english";
   needs?: string;
 };
 
@@ -34,7 +34,7 @@ const MODULES: Module[] = [
   { title: "Personalize", text: "Name your assistant, set its style and manage its memory.", icon: SlidersHorizontal, to: "/settings" },
   { title: "Voice call", text: "Speak with your assistant in real time.", icon: Phone, to: "/voice", needs: "Uses live AI voice, counted per second" },
   { title: "Video call", text: "Face-to-face calls with an animated avatar.", icon: Video, to: "/video", needs: "Uses live AI voice; your camera is optional" },
-  { title: "English practice", text: "Conversation, interviews, grammar and pronunciation.", icon: Languages, needs: "Pronunciation needs speech recognition" },
+  { title: "English practice", text: "Speaking exercises, pronunciation feedback, vocabulary and progress.", icon: Languages, to: "/english", needs: "Uses AI speech recognition for each recording" },
   { title: "Smart assistant", text: "Reminders, tasks and your daily schedule.", icon: CalendarClock, needs: "Calendar sync needs a calendar account" },
   { title: "Study assistant", text: "Explanations, notes, PDFs and coding help.", icon: GraduationCap, needs: "PDF reading needs file storage" },
   { title: "Extra tools", text: "Translation, image understanding, resumes and career help.", icon: BookOpen },

@@ -100,6 +100,43 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_attempts: {
+        Row: {
+          answer: string
+          created_at: string
+          feedback: string
+          id: string
+          kind: string
+          level: string
+          prompt: string
+          score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: string
+          created_at?: string
+          feedback?: string
+          id?: string
+          kind: string
+          level: string
+          prompt: string
+          score: number
+          user_id?: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          feedback?: string
+          id?: string
+          kind?: string
+          level?: string
+          prompt?: string
+          score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           ai_mode: string
