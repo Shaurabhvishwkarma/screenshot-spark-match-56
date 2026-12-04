@@ -2,11 +2,10 @@
 
 Implement exactly the screenshot and nothing else
 
-This project was built with [Lovable](https://lovable.dev).
+This project was built with [](shaurabh vishwkarma).
 
 **Live app**: https://screenshot-spark-match-56.lovable.app
 
-## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3b185e95-c606-4fb7-aeff-f34f091ca330).
 
